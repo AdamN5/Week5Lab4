@@ -17,13 +17,13 @@ public class ProductController {
     public ProductController(ProductService productService) {
         this.productService = productService;
     }
-    @PostMapping
+    @PostMapping("/addProducts")
     public ResponseEntity<Product> addProduct(
             @Valid @RequestBody Product product) {
         Product saved = productService.addProduct(product);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
-    @GetMapping
+    @GetMapping("/allProducts")
     public ResponseEntity<List<Product>> getAllProducts() {
         return ResponseEntity.ok(productService.getAllProducts());
     }
